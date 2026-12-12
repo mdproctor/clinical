@@ -1,4 +1,5 @@
 name: casehub-clinical
+description: "Clinical trial safety management — adverse event reporting, SUSAR oversight, IND regulatory compliance, multi-site coordination"
 stack: Java 21 (on Java 26 JVM), Quarkus 3.39.3
 github: casehubio/clinical
 work_tracking: true
@@ -54,12 +55,29 @@ documentation_index:
 - topic: Case definitions (YAML)
   document: docs/guides/consumer-guide.md
   section: §Case Definitions
+- topic: Memory integration
+  document: docs/guides/contributor-guide.md
+  section: §Memory Integration
+- topic: Web UI architecture
+  document: docs/guides/contributor-guide.md
+  section: §Web UI Architecture
+- topic: Demo infrastructure
+  document: docs/guides/contributor-guide.md
+  section: §Demo Infrastructure
+- topic: CBR domains
+  document: docs/guides/consumer-guide.md
+  section: §CBR Domains
+- topic: Memory domains
+  document: docs/guides/consumer-guide.md
+  section: §Memory Domains
+- topic: Web UI
+  document: docs/guides/consumer-guide.md
+  section: §Web UI
 build:
   commands:
   - 'mvn install -DskipTests -q              # install all modules'
   - 'mvn verify                               # full test suite'
   notes:
-  - '**Versions:** Quarkus `3.39.3`, casehub `0.4-SNAPSHOT`. Bump together across all repos.'
   - '**GitHub Packages:** `server-id: github` at `https://maven.pkg.github.com/casehubio/*`'
   - '**Use `mvn` not `./mvnw`** — wrapper not configured.'
 repo_sections:
@@ -70,8 +88,7 @@ repo_sections:
 
     it belongs here. Foundation primitives stay in the foundation.
 
-
-    ---'
+    '
 critical_gotchas:
 - '**Two-datasource architecture.** Clinical uses `default` (clinical domain) and `qhorus` (qhorus + ledger entities) datasources.
   Entities in wrong PU cause silent cross-PU association errors.'

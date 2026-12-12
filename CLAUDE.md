@@ -9,7 +9,7 @@
 
 ## CaseHub Platform Context
 
-**This repo:** Clinical decision support, CBR patient similarity
+**This repo:** Clinical trial safety management — adverse event reporting, SUSAR oversight, IND regulatory compliance, multi-site coordination
 
 **CaseHub** is a 31-repo Quarkus/Java platform for accountable multi-agent AI systems.
 Four tiers:
@@ -92,6 +92,12 @@ check for an active issue. If none, run issue-workflow Phase 1 first.
 | REST APIs | `docs/guides/consumer-guide.md` | §REST API |
 | RBAC | `docs/guides/consumer-guide.md` | §RBAC |
 | Case definitions (YAML) | `docs/guides/consumer-guide.md` | §Case Definitions |
+| Memory integration | `docs/guides/contributor-guide.md` | §Memory Integration |
+| Web UI architecture | `docs/guides/contributor-guide.md` | §Web UI Architecture |
+| Demo infrastructure | `docs/guides/contributor-guide.md` | §Demo Infrastructure |
+| CBR domains | `docs/guides/consumer-guide.md` | §CBR Domains |
+| Memory domains | `docs/guides/consumer-guide.md` | §Memory Domains |
+| Web UI | `docs/guides/consumer-guide.md` | §Web UI |
 
 ---
 
@@ -101,8 +107,6 @@ check for an active issue. If none, run issue-workflow Phase 1 first.
 mvn install -DskipTests -q              # install all modules
 mvn verify                               # full test suite
 ```
-
-**Versions:** Quarkus `3.39.3`, casehub `0.4-SNAPSHOT`. Bump together across all repos.
 
 **GitHub Packages:** `server-id: github` at `https://maven.pkg.github.com/casehubio/*`
 
@@ -118,7 +122,6 @@ This is an application, not a framework. If the capability requires knowledge of
 clinical trials, adverse events, SUSAR reporting, or IND regulatory compliance,
 it belongs here. Foundation primitives stay in the foundation.
 
----
 
 ---
 

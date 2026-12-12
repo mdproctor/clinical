@@ -1,0 +1,83 @@
+name: casehub-clinical
+stack: Java 21 (on Java 26 JVM), Quarkus 3.39.3
+github: casehubio/clinical
+work_tracking: true
+routing:
+- artifact: adr
+  destination: project
+  notes: '`docs/adr/` — promoted at epic close'
+- artifact: specs
+  destination: project
+  notes: '`docs/specs/` — promoted at epic close'
+- artifact: blog
+  destination: project
+  notes: '`docs/blog/` — promoted at work end'
+- artifact: plans
+  destination: workspace
+  notes: stay permanently
+- artifact: design journal
+  destination: workspace
+  notes: JOURNAL.md stays permanently
+- artifact: snapshots
+  destination: workspace
+  notes: stay permanently
+- artifact: handover
+  destination: workspace
+documentation_index:
+- topic: Module structure
+  document: docs/guides/contributor-guide.md
+  section: §Module Structure
+- topic: Multi-site coordination
+  document: docs/guides/contributor-guide.md
+  section: §Multi-Site Coordination Structure
+- topic: Two-datasource architecture
+  document: docs/guides/contributor-guide.md
+  section: §Two-Datasource Architecture
+- topic: LedgerEntry subclasses (16)
+  document: docs/guides/contributor-guide.md
+  section: §LedgerEntry Subclasses
+- topic: CBR integration
+  document: docs/guides/contributor-guide.md
+  section: §CBR Integration
+- topic: LLM agent architecture
+  document: docs/guides/contributor-guide.md
+  section: §LLM Agent Architecture
+- topic: Domain model & capability tags
+  document: docs/guides/consumer-guide.md
+  section: §What It Owns
+- topic: REST APIs
+  document: docs/guides/consumer-guide.md
+  section: §REST API
+- topic: RBAC
+  document: docs/guides/consumer-guide.md
+  section: §RBAC
+- topic: Case definitions (YAML)
+  document: docs/guides/consumer-guide.md
+  section: §Case Definitions
+build:
+  commands:
+  - 'mvn install -DskipTests -q              # install all modules'
+  - 'mvn verify                               # full test suite'
+  notes:
+  - '**Versions:** Quarkus `3.39.3`, casehub `0.4-SNAPSHOT`. Bump together across all repos.'
+  - '**GitHub Packages:** `server-id: github` at `https://maven.pkg.github.com/casehubio/*`'
+  - '**Use `mvn` not `./mvnw`** — wrapper not configured.'
+repo_sections:
+- title: Application Layer Rule
+  content: 'This is an application, not a framework. If the capability requires knowledge of
+
+    clinical trials, adverse events, SUSAR reporting, or IND regulatory compliance,
+
+    it belongs here. Foundation primitives stay in the foundation.
+
+
+    ---'
+critical_gotchas:
+- '**Two-datasource architecture.** Clinical uses `default` (clinical domain) and `qhorus` (qhorus + ledger entities) datasources.
+  Entities in wrong PU cause silent cross-PU association errors.'
+- '**16 LedgerEntry subclasses all in `io.casehub.clinical.app.ledger`.** Must be in the qhorus PU packages. Wrong package
+  = silent PU misassignment.'
+- '**SUSAR deadline enforcement uses WorkItem SLA.** Missing `casehub.work.sla.breach-policy` config silently disables all
+  SLA escalation.'
+repo_key: clinical
+project_type: java
